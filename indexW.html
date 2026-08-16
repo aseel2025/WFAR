@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وفّر | تطبيق إدارة المصاريف والتوفير الذكي</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          tajawal: ['Tajawal', 'sans-serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+        },
+        colors: {
+          violet: { 950: '#211C4D', 700: '#5842D1', 600: '#6C5CE7', 500: '#7C6EF2', 100: '#EDEAFD' },
+          mint: { 500: '#06D6A0', 600: '#04B589' },
+          ink: { 900: '#211D3D', 700: '#4B4870' },
+          haze: { 50: '#FAF9FE', 100: '#F3F1FC' },
+        },
+        boxShadow: {
+          card: '0 20px 45px -20px rgba(76,63,180,0.25)',
+          'card-lg': '0 30px 60px -25px rgba(76,63,180,0.35)',
+        },
+      },
+    },
+  };
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  * { font-family: 'Tajawal', sans-serif; }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+  body { background-color: #FAF9FE; scroll-behavior: smooth; }
+
+  .glow-blob { filter: blur(90px); opacity: .5; }
+
+  /* phone mockup */
+  .phone-frame {
+    border-radius: 2.75rem;
+    box-shadow: 0 0 0 10px #211D3D, 0 0 0 12px rgba(255,255,255,.08), 0 40px 80px -25px rgba(33,29,61,.5);
+  }
+
+  .bar { transition: height .6s cubic-bezier(.16,1,.3,1); }
+
+  /* step connector */
+  .step-line { background: repeating-linear-gradient(90deg, #C9C2F5 0 8px, transparent 8px 16px); }
+  .step-line-v { background: repeating-linear-gradient(180deg, #C9C2F5 0 8px, transparent 8px 16px); }
+
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid #6C5CE7;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-12px) rotate(-2deg); }
+  }
+  .animate-floaty { animation: floaty 5s ease-in-out infinite; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fadeUp { animation: fadeUp .7s cubic-bezier(.16,1,.3,1) both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      transition-duration: .001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  ::selection { background: #6C5CE7; color: #fff; }
+</style>
+</head>
+
+<body class="text-ink-700 antialiased">
+
+<!-- ===================== HEADER ===================== -->
+<header class="sticky top-0 z-50 bg-haze-50/90 backdrop-blur-md border-b border-violet-100">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2.5">
+      <span class="w-9 h-9 rounded-xl bg-violet-600 flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.66 0-3 .9-3 2s1.34 2 3 2 3 .9 3 2-1.34 2-3 2m0-8V6m0 10v2m0-16a10 10 0 100 20 10 10 0 000-20z"/></svg>
+      </span>
+      <span class="text-ink-900 font-black text-lg">وفّر</span>
+    </a>
+    <a href="#download" class="inline-flex items-center gap-2 bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold px-5 py-2.5 rounded-full transition-colors">
+      حمّل التطبيق
+    </a>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="relative overflow-hidden">
+  <div class="absolute top-10 -left-24 w-96 h-96 rounded-full bg-violet-500 glow-blob"></div>
+  <div class="absolute bottom-0 right-0 w-72 h-72 rounded-full bg-mint-500 glow-blob"></div>
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 pt-14 pb-16 md:pt-20 md:pb-28 grid md:grid-cols-2 gap-14 items-center">
+
+    <div class="animate-fadeUp order-2 md:order-1">
+      <span class="inline-flex items-center gap-2 font-mono text-xs text-violet-700 border border-violet-200 bg-violet-100 px-3 py-1.5 rounded-full mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-violet-600"></span>
+        +50,000 مستخدم يوفّرون بذكاء
+      </span>
+
+      <h1 class="text-4xl sm:text-5xl font-black text-ink-900 leading-[1.15] mb-5">
+        راقب مصاريفك،<br><span class="text-violet-600">وفّر تلقائيًا</span> كل شهر
+      </h1>
+
+      <p class="text-ink-700/70 text-lg leading-relaxed mb-9 max-w-md">
+        وفّر يربط حساباتك البنكية بأمان، يصنّف مصاريفك تلقائيًا، ويقترح عليك خطة توفير واقعية تناسب دخلك — بدون جداول إكسل معقدة.
+      </p>
+
+      <div class="flex flex-wrap gap-4" id="download">
+        <a href="#" class="inline-flex items-center gap-3 bg-ink-900 hover:bg-black text-white px-5 py-3 rounded-2xl transition-colors">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M16.365 1.43c0 1.14-.42 2.11-1.26 2.9-.9.85-2 .96-2.4.94-.06-1.06.42-2.06 1.24-2.86.87-.85 2.02-1.02 2.42-.98zm4.44 16.83c-.4.9-.87 1.75-1.5 2.55-.86 1.1-1.56 1.86-2.53 1.87-.94.01-1.24-.62-2.5-.62-1.26 0-1.6.6-2.5.63-.94.03-1.65-1.19-2.52-2.28-1.5-1.87-2.65-4.87-1.1-7.66.77-1.4 2.15-2.28 3.66-2.3.93-.02 1.8.63 2.37.63.56 0 1.66-.78 2.8-.66.48.02 1.83.19 2.7 1.46-.07.04-1.6.94-1.58 2.8.02 2.22 1.95 2.96 1.98 2.98-.02.05-.32 1.1-1.05 2.16z"/></svg>
+          <span class="text-right">
+            <span class="block text-[10px] leading-none opacity-70">حمّله على</span>
+            <span class="block text-sm font-bold leading-tight mt-1">App Store</span>
+          </span>
+        </a>
+        <a href="#" class="inline-flex items-center gap-3 bg-ink-900 hover:bg-black text-white px-5 py-3 rounded-2xl transition-colors">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.5c-.4.2-.6.6-.6 1.1v17c0 .5.2.9.6 1.1l9.7-9.6L3.6 2.5zm11 9.6l2.5-2.5-9-5.1-.1.1 6.6 7.5zm0 1.8l-6.6 7.5.1.1 9-5.1-2.5-2.5zm3.9-4.7l-2.8 1.6 2.8 1.6c.7-.4 1.9-1.1 1.9-1.6s-1.2-1.2-1.9-1.6z"/></svg>
+          <span class="text-right">
+            <span class="block text-[10px] leading-none opacity-70">حمّله على</span>
+            <span class="block text-sm font-bold leading-tight mt-1">Google Play</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-6 mt-10 pt-8 border-t border-violet-100">
+        <div>
+          <p class="font-mono text-2xl font-bold text-ink-900">4.9<span class="text-violet-600">★</span></p>
+          <p class="text-xs text-ink-700/60 mt-1">تقييم المستخدمين</p>
+        </div>
+        <div>
+          <p class="font-mono text-2xl font-bold text-ink-900">12M+</p>
+          <p class="text-xs text-ink-700/60 mt-1">ريال تم توفيره</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- phone mockup -->
+    <div class="relative order-1 md:order-2 flex justify-center">
+      <div class="phone-frame animate-floaty bg-ink-900 w-64 sm:w-72 h-[420px] sm:h-[480px] p-3 relative">
+        <div class="w-full h-full rounded-[2.2rem] bg-gradient-to-b from-violet-600 to-violet-700 overflow-hidden relative p-5 flex flex-col">
+          <p class="text-white/70 text-xs font-mono mb-1">إجمالي هذا الشهر</p>
+          <p class="text-white text-3xl font-black mb-6">3,240 ر.س</p>
+
+          <div class="bg-white/10 rounded-2xl p-4 flex items-end gap-2 h-32 mb-5">
+            <div class="bar bg-mint-500 w-6 rounded-md" style="height:40%"></div>
+            <div class="bar bg-mint-500 w-6 rounded-md" style="height:65%"></div>
+            <div class="bar bg-white w-6 rounded-md" style="height:90%"></div>
+            <div class="bar bg-mint-500 w-6 rounded-md" style="height:55%"></div>
+            <div class="bar bg-mint-500 w-6 rounded-md" style="height:75%"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 shadow-card-lg">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-ink-900">هدف التوفير</span>
+              <span class="text-xs font-mono text-mint-600 font-bold">68%</span>
+            </div>
+            <div class="w-full h-2 bg-violet-100 rounded-full overflow-hidden">
+              <div class="h-full bg-mint-500 rounded-full" style="width:68%"></div>
+            </div>
+          </div>
+        </div>
+
+        <span class="absolute -right-6 top-16 bg-white text-ink-900 text-xs font-bold px-4 py-2.5 rounded-2xl shadow-card-lg flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-mint-500"></span>
+          وفّرت 450 ر.س هذا الشهر
+        </span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== FEATURES ===================== -->
+<section class="max-w-7xl mx-auto px-5 sm:px-8 py-20 md:py-24">
+  <div class="max-w-xl mb-14">
+    <span class="font-mono text-xs text-violet-700 tracking-wide">// المميزات</span>
+    <h2 class="text-3xl sm:text-4xl font-black text-ink-900 mt-3 leading-snug">كل أدوات التوفير في تطبيق واحد</h2>
+  </div>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+    <div class="bg-white rounded-2xl p-7 shadow-card hover:shadow-card-lg hover:-translate-y-1.5 transition-all duration-300 border border-violet-100">
+      <div class="w-12 h-12 rounded-xl bg-violet-100 flex items-center justify-center mb-5">
+        <svg class="w-6 h-6 text-violet-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      </div>
+      <h3 class="font-bold text-lg text-ink-900 mb-2">ربط آمن ومشفّر</h3>
+      <p class="text-ink-700/60 text-sm leading-relaxed">اربط حسابك البنكي بتشفير من طرف إلى طرف، دون أن نحتفظ ببيانات الدخول لديك.</p>
+    </div>
+
+    <div class="bg-white rounded-2xl p-7 shadow-card hover:shadow-card-lg hover:-translate-y-1.5 transition-all duration-300 border border-violet-100">
+      <div class="w-12 h-12 rounded-xl bg-violet-100 flex items-center justify-center mb-5">
+        <svg class="w-6 h-6 text-violet-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+      </div>
+      <h3 class="font-bold text-lg text-ink-900 mb-2">تصنيف تلقائي</h3>
+      <p class="text-ink-700/60 text-sm leading-relaxed">كل عملية شراء تُصنَّف تلقائيًا (طعام، مواصلات، فواتير...) دون أي إدخال يدوي.</p>
+    </div>
+
+    <div class="bg-white rounded-2xl p-7 shadow-card hover:shadow-card-lg hover:-translate-y-1.5 transition-all duration-300 border border-violet-100">
+      <div class="w-12 h-12 rounded-xl bg-violet-100 flex items-center justify-center mb-5">
+        <svg class="w-6 h-6 text-violet-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 00-4-5.7V5a2 2 0 10-4 0v.3A6 6 0 006 11v3.2a2 2 0 01-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+      </div>
+      <h3 class="font-bold text-lg text-ink-900 mb-2">تنبيهات فورية</h3>
+      <p class="text-ink-700/60 text-sm leading-relaxed">إشعار لحظي عند اقترابك من حد الميزانية الشهرية لأي تصنيف تحدده.</p>
+    </div>
+
+    <div class="bg-white rounded-2xl p-7 shadow-card hover:shadow-card-lg hover:-translate-y-1.5 transition-all duration-300 border border-violet-100">
+      <div class="w-12 h-12 rounded-xl bg-violet-100 flex items-center justify-center mb-5">
+        <svg class="w-6 h-6 text-violet-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.1-1.34 2-3 2s-3-.9-3-2 1.34-2 3-2 3 .9 3 2zm12-3c0 1.1-1.34 2-3 2s-3-.9-3-2 1.34-2 3-2 3 .9 3 2zM9 10l12-3"/></svg>
+      </div>
+      <h3 class="font-bold text-lg text-ink-900 mb-2">تقارير شهرية</h3>
+      <p class="text-ink-700/60 text-sm leading-relaxed">تقرير واضح كل شهر يوضح أين ذهبت أموالك، وكم استطعت أن توفّر.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section class="bg-violet-100/50 border-y border-violet-100">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-24">
+    <div class="max-w-xl mb-16">
+      <span class="font-mono text-xs text-violet-700 tracking-wide">// طريقة العمل</span>
+      <h2 class="text-3xl sm:text-4xl font-black text-ink-900 mt-3 leading-snug">ثلاث خطوات فقط لتبدأ بالتوفير</h2>
+    </div>
+
+    <div class="relative grid md:grid-cols-3 gap-10 md:gap-6">
+      <div class="hidden md:block absolute top-7 right-[16.6%] left-[16.6%] h-0.5 step-line"></div>
+
+      <div class="relative text-center flex flex-col items-center">
+        <span class="w-14 h-14 rounded-full bg-violet-600 text-white font-mono font-bold text-lg flex items-center justify-center mb-5 relative z-10 shadow-card">01</span>
+        <h3 class="font-bold text-lg text-ink-900 mb-2">حمّل التطبيق</h3>
+        <p class="text-ink-700/60 text-sm leading-relaxed max-w-[220px]">نزّل وفّر مجانًا من App Store أو Google Play وأنشئ حسابك خلال دقيقة.</p>
+      </div>
+
+      <div class="relative text-center flex flex-col items-center">
+        <span class="w-14 h-14 rounded-full bg-violet-600 text-white font-mono font-bold text-lg flex items-center justify-center mb-5 relative z-10 shadow-card">02</span>
+        <h3 class="font-bold text-lg text-ink-900 mb-2">اربط حسابك البنكي</h3>
+        <p class="text-ink-700/60 text-sm leading-relaxed max-w-[220px]">ربط آمن ومشفّر يتيح للتطبيق قراءة عملياتك دون أي صلاحية للتحويل.</p>
+      </div>
+
+      <div class="relative text-center flex flex-col items-center">
+        <span class="w-14 h-14 rounded-full bg-violet-600 text-white font-mono font-bold text-lg flex items-center justify-center mb-5 relative z-10 shadow-card">03</span>
+        <h3 class="font-bold text-lg text-ink-900 mb-2">راقب ووفّر</h3>
+        <p class="text-ink-700/60 text-sm leading-relaxed max-w-[220px]">تابع مصاريفك أولًا بأول واتبع خطة التوفير المقترحة المبنية على دخلك.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FINAL CTA ===================== -->
+<section class="relative overflow-hidden bg-gradient-to-l from-violet-950 via-violet-700 to-violet-600">
+  <div class="absolute -bottom-24 left-1/4 w-80 h-80 rounded-full bg-mint-500 glow-blob"></div>
+
+  <div class="relative max-w-5xl mx-auto px-5 sm:px-8 py-20 grid md:grid-cols-2 gap-10 items-center">
+    <div class="text-center md:text-right">
+      <h2 class="text-3xl sm:text-4xl font-black text-white mb-4 leading-snug">ابدأ رحلة التوفير اليوم</h2>
+      <p class="text-violet-100/80 text-lg mb-8 max-w-md mx-auto md:mx-0">حمّل وفّر مجانًا الآن، وانضم لأكثر من 50,000 مستخدم يديرون أموالهم بذكاء.</p>
+      <div class="flex flex-wrap justify-center md:justify-start gap-4">
+        <a href="#" class="inline-flex items-center gap-3 bg-white text-ink-900 px-5 py-3 rounded-2xl font-bold hover:bg-violet-100 transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M16.365 1.43c0 1.14-.42 2.11-1.26 2.9-.9.85-2 .96-2.4.94-.06-1.06.42-2.06 1.24-2.86.87-.85 2.02-1.02 2.42-.98zm4.44 16.83c-.4.9-.87 1.75-1.5 2.55-.86 1.1-1.56 1.86-2.53 1.87-.94.01-1.24-.62-2.5-.62-1.26 0-1.6.6-2.5.63-.94.03-1.65-1.19-2.52-2.28-1.5-1.87-2.65-4.87-1.1-7.66.77-1.4 2.15-2.28 3.66-2.3.93-.02 1.8.63 2.37.63.56 0 1.66-.78 2.8-.66.48.02 1.83.19 2.7 1.46-.07.04-1.6.94-1.58 2.8.02 2.22 1.95 2.96 1.98 2.98-.02.05-.32 1.1-1.05 2.16z"/></svg>
+          App Store
+        </a>
+        <a href="#" class="inline-flex items-center gap-3 bg-white text-ink-900 px-5 py-3 rounded-2xl font-bold hover:bg-violet-100 transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 2.5c-.4.2-.6.6-.6 1.1v17c0 .5.2.9.6 1.1l9.7-9.6L3.6 2.5zm11 9.6l2.5-2.5-9-5.1-.1.1 6.6 7.5zm0 1.8l-6.6 7.5.1.1 9-5.1-2.5-2.5zm3.9-4.7l-2.8 1.6 2.8 1.6c.7-.4 1.9-1.1 1.9-1.6s-1.2-1.2-1.9-1.6z"/></svg>
+          Google Play
+        </a>
+      </div>
+    </div>
+
+    <div class="flex justify-center">
+      <div class="bg-white p-4 rounded-2xl shadow-card-lg">
+        <div class="grid grid-cols-5 grid-rows-5 gap-1 w-32 h-32">
+          <!-- decorative QR-style pattern (not a functional code) -->
+          <div class="bg-ink-900 col-span-2 row-span-2 rounded-sm"></div>
+          <div class="col-span-1"></div>
+          <div class="bg-ink-900 col-span-2 row-span-2 rounded-sm"></div>
+          <div class="bg-ink-900 row-span-1"></div>
+          <div class="bg-ink-900 col-span-1"></div>
+          <div></div>
+          <div class="bg-ink-900 col-span-1"></div>
+          <div class="bg-ink-900 col-span-1"></div>
+          <div class="bg-ink-900 col-span-2 row-span-2 rounded-sm"></div>
+          <div></div>
+          <div class="bg-ink-900 col-span-1"></div>
+          <div class="bg-ink-900 col-span-1"></div>
+        </div>
+        <p class="text-[10px] font-mono text-ink-700/60 text-center mt-2">امسح لتحميل التطبيق</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-haze-100 border-t border-violet-100">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-2.5">
+      <span class="w-8 h-8 rounded-xl bg-violet-600 flex items-center justify-center">
+        <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.66 0-3 .9-3 2s1.34 2 3 2 3 .9 3 2-1.34 2-3 2m0-8V6m0 10v2m0-16a10 10 0 100 20 10 10 0 000-20z"/></svg>
+      </span>
+      <span class="text-ink-900 font-bold">وفّر</span>
+    </div>
+    <p class="text-xs text-ink-700/50">© 2026 تطبيق وفّر. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+</body>
+</html>
